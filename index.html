@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معايدة خاصة</title>
+  <style>
+    :root {
+      --bg: #0f1020;
+      --card: #191b33;
+      --text: #f5f6ff;
+      --muted: #b6b9d6;
+      --accent: #ff5c8a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #23264d, var(--bg));
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .gate {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--card);
+      padding: 28px;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.35);
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      font-size: 16px;
+      margin-top: 12px;
+    }
+    input {
+      background: #101224;
+      color: var(--text);
+      text-align: center;
+    }
+    button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .error { color: #ff8aa8; font-size: 14px; margin-top: 10px; min-height: 20px; }
+
+    .content {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    section {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.25);
+    }
+    h1 { margin: 0 0 12px; font-size: 30px; }
+    p { color: var(--muted); line-height: 1.9; font-size: 18px; margin: 0; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+    audio {
+      width: 100%;
+      margin-top: 16px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gate" id="gate">
+    <div class="box">
+      <h2>هذه الصفحة محمية 🔒</h2>
+      <p style="font-size:15px;">اكتب الباسورد لفتح المعايدة</p>
+      <input type="password" id="passInput" placeholder="الباسورد" autocomplete="current-password" />
+      <button id="unlockBtn">دخول</button>
+      <div class="error" id="errorMsg"></div>
+    </div>
+  </div>
+
+  <main class="content" id="content">
+    <section>
+      <h1>كل عام وأنتم بخير 🎉</h1>
+      <p>
+        اكتب هنا رسالتك أو معايدتك الخاصة. انزل لتحت لتشوف صورنا والأغنية اللي اخترتها لكم.
+      </p>
+    </section>
+
+    <section>
+      <h2>صورنا 📸</h2>
+      <div class="gallery">
+        <img src="photo1.jpg" alt="صورة 1" />
+        <img src="photo2.jpg" alt="صورة 2" />
+        <img src="photo3.jpg" alt="صورة 3" />
+      </div>
+    </section>
+
+    <section>
+      <h2>الأغنية 🎵</h2>
+      <p>اضغط تشغيل للاستماع مباشرة في الصفحة:</p>
+      <audio id="song" controls preload="metadata">
+        <source src="song.m4a" type="audio/mp4" />
+        متصفحك لا يدعم تشغيل الصوت.
+      </audio>
+    </section>
+  </main>
+
+  <script>
+    const SECRET_PASS = "2027"; // غيّر الباسورد هنا
+
+    const gate = document.getElementById("gate");
+    const content = document.getElementById("content");
+    const passInput = document.getElementById("passInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
+
+    function unlock() {
+      if (passInput.value === SECRET_PASS) {
+        gate.style.display = "none";
+        content.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        errorMsg.textContent = "الباسورد غير صحيح، حاول مرة ثانية.";
+      }
+    }
+
+    unlockBtn.addEventListener("click", unlock);
+    passInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+  </script>
+</body>
+</html>
